@@ -1,0 +1,1168 @@
+{
+  "count": 63,
+  "registerOrder": [
+    "AirStuckModule",
+    "AntiDisablerModule",
+    "AntiDisarmorModule",
+    "AntiFireballModule",
+    "AntiMixerModule",
+    "ArmorSwitchModule",
+    "AutoConfigModule",
+    "AutoArmorModule",
+    "AutoMinerModule",
+    "BedDefendModule",
+    "BedPlatesModule",
+    "BlockOverlayModule",
+    "BodyModule",
+    "BotsModule",
+    "ChatBlurModule",
+    "CleanHudModule",
+    "ColorsModule",
+    "ConfigsModule",
+    "CustomModelModule",
+    "DestroyCosmeticsModule",
+    "DisablerModule",
+    "DisarmSyncModule",
+    "DisplaceModule",
+    "FastBowModule",
+    "FlyPunchModule",
+    "FocusModule",
+    "GappleWarnModule",
+    "GeneratorTimerModule",
+    "HitTimingModule",
+    "HudEditorModule",
+    "InterfaceModule",
+    "IrcModule",
+    "JumpResetModule",
+    "KillMessageModule",
+    "KillAuraModule",
+    "KillEffectModule",
+    "LoadoutModule",
+    "LunarCosmeticsModule",
+    "MoreKbModule",
+    "MouseDelayFixModule",
+    "PacketHandlerModule",
+    "PartyGamesModule",
+    "PlayerModelModule",
+    "PushbackModule",
+    "ScaffoldModule",
+    "ScoreboardModule",
+    "SilentLavaModule",
+    "SpammerModule",
+    "SpectatorModule",
+    "SpeedBuilderModule",
+    "SpiderModule",
+    "SpotifyModule",
+    "StatusBarModule",
+    "TargetModule",
+    "TargetHudModule",
+    "TimerRangeV2Module",
+    "TntTagModule",
+    "ToggleAlertsModule",
+    "TracersModule",
+    "WTapDestroyModule",
+    "WatermarkModule",
+    "ArrayListModule",
+    "FreecamModule"
+  ],
+  "modules": [
+    {
+      "class": "KillAuraModule",
+      "id": "killaura",
+      "name": "KillAura",
+      "desc": "Attacks nearby targets",
+      "category": "COMBAT",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "Single",
+            "Switch",
+            "Multi"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "choice",
+          "key": "rotations",
+          "label": "Rotations",
+          "options": [
+            "None",
+            "Silent",
+            "Lock"
+          ],
+          "defaultIndex": 1
+        },
+        {
+          "type": "number",
+          "key": "attack_range",
+          "label": "Attack Range",
+          "default": 3.0,
+          "min": 1.0,
+          "max": 6.0,
+          "step": 0.05
+        },
+        {
+          "type": "number",
+          "key": "swing_range",
+          "label": "Swing Range",
+          "default": 3.5,
+          "min": 1.0,
+          "max": 6.0,
+          "step": 0.05
+        },
+        {
+          "type": "number",
+          "key": "block_range",
+          "label": "Block Range",
+          "default": 3.5,
+          "min": 1.0,
+          "max": 6.0,
+          "step": 0.05
+        },
+        {
+          "type": "number",
+          "key": "fov",
+          "label": "FOV",
+          "default": 360.0,
+          "min": 1.0,
+          "max": 360.0,
+          "step": 1.0
+        },
+        {
+          "type": "number",
+          "key": "min_aps",
+          "label": "Min APS",
+          "default": 11.0,
+          "min": 1.0,
+          "max": 20.0,
+          "step": 1.0
+        },
+        {
+          "type": "number",
+          "key": "max_aps",
+          "label": "Max APS",
+          "default": 14.0,
+          "min": 1.0,
+          "max": 20.0,
+          "step": 1.0
+        },
+        {
+          "type": "choice",
+          "key": "sort",
+          "label": "Sort",
+          "options": [
+            "Distance",
+            "Health",
+            "HurtTime",
+            "FOV"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "choice",
+          "key": "move_fix",
+          "label": "Move Fix",
+          "options": [
+            "None",
+            "Silent"
+          ],
+          "defaultIndex": 1
+        },
+        {
+          "type": "boolean",
+          "key": "autoblock",
+          "label": "Autoblock",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "players",
+          "label": "Players",
+          "default": "true"
+        },
+        {
+          "type": "boolean",
+          "key": "mobs",
+          "label": "Mobs",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "animals",
+          "label": "Animals",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "teams",
+          "label": "Teams",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "through_walls",
+          "label": "Through Walls",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "require_press",
+          "label": "Require Press",
+          "default": "false"
+        },
+        {
+          "type": "number",
+          "key": "switch_delay",
+          "label": "Switch Delay",
+          "default": 150.0,
+          "min": 0.0,
+          "max": 1000.0,
+          "step": 10.0
+        }
+      ]
+    },
+    {
+      "class": "MoreKbModule",
+      "id": "morekb",
+      "name": "MoreKB",
+      "desc": "Extra knockback by sprint reset timing",
+      "category": "COMBAT",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "Legit",
+            "Legit Fast",
+            "Packet"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "number",
+          "key": "min_delay_ticks",
+          "label": "Min Delay (ticks)",
+          "default": 2.0,
+          "min": 0.0,
+          "max": 20.0,
+          "step": 1.0
+        },
+        {
+          "type": "number",
+          "key": "max_delay_ticks",
+          "label": "Max Delay (ticks)",
+          "default": 2.0,
+          "min": 0.0,
+          "max": 20.0,
+          "step": 1.0
+        },
+        {
+          "type": "number",
+          "key": "chance",
+          "label": "Chance (%)",
+          "default": 100.0,
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0
+        }
+      ]
+    },
+    {
+      "class": "JumpResetModule",
+      "id": "jumpreset",
+      "name": "Jump Reset",
+      "desc": "Jumps on hit to reduce knockback",
+      "category": "COMBAT",
+      "settings": [
+        {
+          "type": "number",
+          "key": "chance",
+          "label": "Chance (%)",
+          "default": 100.0,
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0
+        }
+      ]
+    },
+    {
+      "class": "HitTimingModule",
+      "id": "hittiming",
+      "name": "Hit Timing",
+      "desc": "Times hits for knockback/crit windows",
+      "category": "COMBAT",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "Hold",
+            "Release"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "choice",
+          "key": "priority",
+          "label": "Priority",
+          "options": [
+            "Knockback",
+            "Damage"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "number",
+          "key": "chance",
+          "label": "Chance",
+          "default": 90.0,
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0
+        }
+      ]
+    },
+    {
+      "class": "AutoArmorModule",
+      "id": "autoarmor",
+      "name": "AutoArmor",
+      "desc": "Equips best armor automatically",
+      "category": "UTILITY",
+      "settings": [
+        {
+          "type": "number",
+          "key": "delay_ms",
+          "label": "Delay (ms)",
+          "default": 50.0,
+          "min": 0.0,
+          "max": 500.0,
+          "step": 10.0
+        },
+        {
+          "type": "boolean",
+          "key": "legit_mode",
+          "label": "Legit Mode",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "on_inventory_open",
+          "label": "On Inventory Open",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "class": "ArmorSwitchModule",
+      "id": "armorswitch",
+      "name": "ArmorSwitch",
+      "desc": "Switches armor sets on key",
+      "category": "UTILITY",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "set_1",
+          "label": "Set 1",
+          "options": [
+            "Diamond",
+            "Iron",
+            "Gold",
+            "Leather"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "choice",
+          "key": "set_2",
+          "label": "Set 2",
+          "options": [
+            "Diamond",
+            "Iron",
+            "Gold",
+            "Leather"
+          ],
+          "defaultIndex": 1
+        },
+        {
+          "type": "boolean",
+          "key": "legit_mode",
+          "label": "Legit Mode",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "class": "FastBowModule",
+      "id": "fastbow",
+      "name": "FastBow",
+      "desc": "Fires bows faster",
+      "category": "COMBAT",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "Legit",
+            "Packet"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "number",
+          "key": "charge",
+          "label": "Charge",
+          "default": 20.0,
+          "min": 1.0,
+          "max": 20.0,
+          "step": 1.0
+        },
+        {
+          "type": "boolean",
+          "key": "require_bow",
+          "label": "Require Bow",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "class": "FlyPunchModule",
+      "id": "flypunch",
+      "name": "FlyPunch",
+      "desc": "Punches players upward while flying",
+      "category": "COMBAT",
+      "settings": []
+    },
+    {
+      "class": "WTapDestroyModule",
+      "id": "wtap_destroy",
+      "name": "W-Tap",
+      "desc": "W-tap sprint reset (Destroy profile)",
+      "category": "COMBAT",
+      "settings": []
+    },
+    {
+      "class": "AirStuckModule",
+      "id": "airstuck",
+      "name": "Air Stuck",
+      "desc": "Freezes movement in air",
+      "category": "MOVEMENT",
+      "settings": [
+        {
+          "type": "boolean",
+          "key": "sneak",
+          "label": "Sneak",
+          "default": "false"
+        },
+        {
+          "type": "choice",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "NoRotate",
+            "Rotate"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "boolean",
+          "key": "only_in_air",
+          "label": "OnlyInAir",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "class": "ScaffoldModule",
+      "id": "scaffold",
+      "name": "Scaffold",
+      "desc": "Places blocks under you",
+      "category": "MOVEMENT",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "Humanized",
+            "Legit",
+            "Godbridge"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "boolean",
+          "key": "swing",
+          "label": "Swing",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "tower",
+          "label": "Tower",
+          "default": "false"
+        },
+        {
+          "type": "choice",
+          "key": "tower_mode",
+          "label": "Tower Mode",
+          "options": [
+            "Legit",
+            "Vanilla"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "boolean",
+          "key": "tower_while_moving",
+          "label": "Tower While Moving",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "same_y",
+          "label": "Same Y",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "safe_walk",
+          "label": "Safe Walk",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "auto_swap",
+          "label": "Auto Swap",
+          "default": "false"
+        },
+        {
+          "type": "number",
+          "key": "rotation_speed",
+          "label": "Rotation Speed",
+          "default": 140.0,
+          "min": 1.0,
+          "max": 180.0,
+          "step": 1.0
+        },
+        {
+          "type": "number",
+          "key": "silent_switch_delay",
+          "label": "Silent Switch Delay",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 1.0
+        }
+      ]
+    },
+    {
+      "class": "SpiderModule",
+      "id": "spider",
+      "name": "Spider",
+      "desc": "Climbs walls",
+      "category": "MOVEMENT",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "Vanilla",
+            "Jump"
+          ],
+          "defaultIndex": 0
+        }
+      ]
+    },
+    {
+      "class": "SpeedBuilderModule",
+      "id": "speedbuilder",
+      "name": "SpeedBuilder",
+      "desc": "Faster bridge building assist",
+      "category": "MOVEMENT",
+      "settings": []
+    },
+    {
+      "class": "DisplaceModule",
+      "id": "displace",
+      "name": "Displace",
+      "desc": "Displaces knockback movement",
+      "category": "MOVEMENT",
+      "settings": []
+    },
+    {
+      "class": "SilentLavaModule",
+      "id": "silentlava",
+      "name": "Silent Lava",
+      "desc": "Silently handles lava interactions",
+      "category": "MOVEMENT",
+      "settings": []
+    },
+    {
+      "class": "AntiDisablerModule",
+      "id": "antidisabler",
+      "name": "Anti Disabler",
+      "desc": "Detects and counters anticheat disabler checks",
+      "category": "UTILITY",
+      "settings": [
+        {
+          "type": "number",
+          "key": "guard_delay",
+          "label": "Guard Delay",
+          "default": 90.0,
+          "min": 0.0,
+          "max": 500.0,
+          "step": 1.0
+        },
+        {
+          "type": "boolean",
+          "key": "self_disabler_guard",
+          "label": "Self Disabler Guard",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "chat_flood_alert",
+          "label": "Chat Flood Alert",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "sound_flood_alert",
+          "label": "Sound Flood Alert",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "disconnect_analyzer",
+          "label": "Disconnect Analyzer",
+          "default": "false"
+        },
+        {
+          "type": "number",
+          "key": "chat_limit",
+          "label": "Chat/s Limit",
+          "default": 25.0,
+          "min": 1.0,
+          "max": 100.0,
+          "step": 1.0
+        },
+        {
+          "type": "number",
+          "key": "sound_limit",
+          "label": "Sound/s Limit",
+          "default": 60.0,
+          "min": 1.0,
+          "max": 200.0,
+          "step": 1.0
+        }
+      ]
+    },
+    {
+      "class": "AntiDisarmorModule",
+      "id": "antidisarmor",
+      "name": "AntiDisarmor",
+      "desc": "Prevents armor from being removed",
+      "category": "UTILITY",
+      "settings": [
+        {
+          "type": "boolean",
+          "key": "reequip_after_removal",
+          "label": "Re-equip After Removal",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "class": "AntiFireballModule",
+      "id": "antifireball",
+      "name": "AntiFireball",
+      "desc": "Deflects/knocks fireballs away",
+      "category": "UTILITY",
+      "settings": [
+        {
+          "type": "number",
+          "key": "range",
+          "label": "Range",
+          "default": 3.4,
+          "min": 1.0,
+          "max": 8.0,
+          "step": 0.1
+        },
+        {
+          "type": "boolean",
+          "key": "auto_move",
+          "label": "Auto Move",
+          "default": "false"
+        },
+        {
+          "type": "choice",
+          "key": "direction",
+          "label": "Direction",
+          "options": [
+            "Crosshair",
+            "Away"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "choice",
+          "key": "rotation",
+          "label": "Rotation",
+          "options": [
+            "Silent",
+            "Legit"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "number",
+          "key": "rotation_speed",
+          "label": "Rotation Speed",
+          "default": 80.0,
+          "min": 1.0,
+          "max": 180.0,
+          "step": 1.0
+        }
+      ]
+    },
+    {
+      "class": "AntiMixerModule",
+      "id": "antimixer",
+      "name": "AntiMixer",
+      "desc": "Prevents mixer-related abuse",
+      "category": "UTILITY",
+      "settings": [
+        {
+          "type": "number",
+          "key": "watch_ms",
+          "label": "Watch (ms)",
+          "default": 1000.0,
+          "min": 100.0,
+          "max": 5000.0,
+          "step": 50.0
+        }
+      ]
+    },
+    {
+      "class": "AutoConfigModule",
+      "id": "autoconfig",
+      "name": "Auto Config",
+      "desc": "Auto-loads config per server",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "AutoMinerModule",
+      "id": "autominer",
+      "name": "AutoMiner",
+      "desc": "Mines blocks automatically",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "BedDefendModule",
+      "id": "beddefend",
+      "name": "Bed Defend",
+      "desc": "Defends bed automatically",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "BedPlatesModule",
+      "id": "bedplates",
+      "name": "Bed Plates",
+      "desc": "Shows bed cover blocks",
+      "category": "RENDER",
+      "settings": []
+    },
+    {
+      "class": "BlockOverlayModule",
+      "id": "blockoverlay",
+      "name": "Block Overlay",
+      "desc": "Highlights targeted block",
+      "category": "RENDER",
+      "settings": []
+    },
+    {
+      "class": "BodyModule",
+      "id": "body",
+      "name": "Body",
+      "desc": "Body rotation/pose options",
+      "category": "RENDER",
+      "settings": []
+    },
+    {
+      "class": "BotsModule",
+      "id": "bots",
+      "name": "Bots",
+      "desc": "Flags known bots",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "ChatBlurModule",
+      "id": "chatblur",
+      "name": "Chat Blur",
+      "desc": "Blurs chat background",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "CleanHudModule",
+      "id": "cleanhud",
+      "name": "Clean HUD",
+      "desc": "Hides vanilla HUD elements",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "ColorsModule",
+      "id": "colors",
+      "name": "Colors",
+      "desc": "Global client colors",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "ConfigsModule",
+      "id": "configs",
+      "name": "Configs",
+      "desc": "Config manager UI",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "CustomModelModule",
+      "id": "custommodel",
+      "name": "Custom Model",
+      "desc": "Custom player model",
+      "category": "RENDER",
+      "settings": []
+    },
+    {
+      "class": "DestroyCosmeticsModule",
+      "id": "destroycosmetics",
+      "name": "Destroy Cosmetics",
+      "desc": "Destroy client cosmetics",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "DisablerModule",
+      "id": "disabler",
+      "name": "Disabler",
+      "desc": "Disables anticheat checks (server-specific)",
+      "category": "UTILITY",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "delay_mode",
+          "label": "Delay Mode",
+          "options": [
+            "Configurable",
+            "Auto"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "number",
+          "key": "delay",
+          "label": "Delay",
+          "default": 1500.0,
+          "min": 0.0,
+          "max": 5000.0,
+          "step": 50.0
+        },
+        {
+          "type": "choice",
+          "key": "c00_mode",
+          "label": "C00 Mode",
+          "options": [
+            "Off",
+            "On"
+          ],
+          "defaultIndex": 0
+        },
+        {
+          "type": "boolean",
+          "key": "show_0ms_tab",
+          "label": "Show 0ms in Tab",
+          "default": "false"
+        },
+        {
+          "type": "boolean",
+          "key": "lobby_grace",
+          "label": "Lobby Grace",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "class": "DisarmSyncModule",
+      "id": "disarmsync",
+      "name": "DisarmSync",
+      "desc": "Syncs disarm state",
+      "category": "COMBAT",
+      "settings": []
+    },
+    {
+      "class": "FocusModule",
+      "id": "focus",
+      "name": "Focus",
+      "desc": "Focuses a single target",
+      "category": "COMBAT",
+      "settings": []
+    },
+    {
+      "class": "GappleWarnModule",
+      "id": "gapplewarn",
+      "name": "Gapple Warn",
+      "desc": "Warns when enemy gaps",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "GeneratorTimerModule",
+      "id": "generatortimer",
+      "name": "Generator Timer",
+      "desc": "Shows generator timers",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "HudEditorModule",
+      "id": "hudeditor",
+      "name": "HUD Editor",
+      "desc": "Edit HUD element positions",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "InterfaceModule",
+      "id": "interface",
+      "name": "Interface",
+      "desc": "Client interface settings",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "IrcModule",
+      "id": "irc",
+      "name": "IRC",
+      "desc": "Client IRC chat",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "KillMessageModule",
+      "id": "killmessage",
+      "name": "Kill Message",
+      "desc": "Sends message on kill",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "KillEffectModule",
+      "id": "killeffect",
+      "name": "KillEffect",
+      "desc": "Effect on kill",
+      "category": "RENDER",
+      "settings": []
+    },
+    {
+      "class": "LoadoutModule",
+      "id": "loadout",
+      "name": "Loadout",
+      "desc": "Auto loadout selection",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "LunarCosmeticsModule",
+      "id": "lunarcosmetics",
+      "name": "Lunar Cosmetics",
+      "desc": "Lunar cosmetics tweaks",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "MouseDelayFixModule",
+      "id": "mousedelayfix",
+      "name": "MouseDelayFix",
+      "desc": "Removes 1.8 mouse delay",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "PacketHandlerModule",
+      "id": "packethandler",
+      "name": "Packet Handler",
+      "desc": "Packet debug/handling",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "PartyGamesModule",
+      "id": "partygames",
+      "name": "PartyGames",
+      "desc": "Party games helpers",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "PlayerModelModule",
+      "id": "playermodel",
+      "name": "Player Model",
+      "desc": "Custom local player model",
+      "category": "RENDER",
+      "settings": []
+    },
+    {
+      "class": "PushbackModule",
+      "id": "pushback",
+      "name": "Pushback",
+      "desc": "Pushback control",
+      "category": "MOVEMENT",
+      "settings": []
+    },
+    {
+      "class": "ScoreboardModule",
+      "id": "scoreboard",
+      "name": "Scoreboard",
+      "desc": "Scoreboard customization",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "SpammerModule",
+      "id": "spammer",
+      "name": "Spammer",
+      "desc": "Chat spammer",
+      "category": "UTILITY",
+      "settings": [
+        {
+          "type": "number",
+          "key": "delay_ms",
+          "label": "Delay (ms)",
+          "default": 3000.0,
+          "min": 100.0,
+          "max": 20000.0,
+          "step": 100.0
+        }
+      ]
+    },
+    {
+      "class": "SpectatorModule",
+      "id": "spectator",
+      "name": "Spectator",
+      "desc": "Spectator mode helper",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "SpotifyModule",
+      "id": "spotify",
+      "name": "Spotify",
+      "desc": "Spotify overlay",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "StatusBarModule",
+      "id": "statusbar",
+      "name": "Status Bar",
+      "desc": "HUD status bar",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "TargetModule",
+      "id": "target",
+      "name": "Target",
+      "desc": "Target selection settings",
+      "category": "COMBAT",
+      "settings": []
+    },
+    {
+      "class": "TargetHudModule",
+      "id": "targethud",
+      "name": "Target HUD",
+      "desc": "Shows current target info",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "TimerRangeV2Module",
+      "id": "timerrangev2",
+      "name": "Timer Range V2",
+      "desc": "Timer range v2",
+      "category": "COMBAT",
+      "settings": []
+    },
+    {
+      "class": "TntTagModule",
+      "id": "tnttag",
+      "name": "TntTag",
+      "desc": "TNT Tag helpers",
+      "category": "UTILITY",
+      "settings": []
+    },
+    {
+      "class": "ToggleAlertsModule",
+      "id": "togglealerts",
+      "name": "Toggle Alerts",
+      "desc": "Alerts on module toggle",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "TracersModule",
+      "id": "tracers",
+      "name": "Tracers",
+      "desc": "Draws lines to players",
+      "category": "RENDER",
+      "settings": []
+    },
+    {
+      "class": "WatermarkModule",
+      "id": "watermark",
+      "name": "Watermark",
+      "desc": "Client watermark",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "ArrayListModule",
+      "id": "arraylist",
+      "name": "ArrayList",
+      "desc": "Shows enabled modules list",
+      "category": "VISUALS",
+      "settings": []
+    },
+    {
+      "class": "FreecamModule",
+      "id": "freecam",
+      "name": "Freecam",
+      "desc": "Detaches camera for free movement",
+      "category": "RENDER",
+      "settings": [
+        {
+          "type": "number",
+          "key": "speed",
+          "label": "Speed",
+          "default": 1.0,
+          "min": 0.1,
+          "max": 5.0,
+          "step": 0.1
+        }
+      ]
+    }
+  ]
+}
